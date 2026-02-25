@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Scraping Data from Google Maps</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+}
+
+/* HEADER */
+header{
+    height:70px;
+    padding:0 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+header h1{
+    color:white;
+    font-size:1.35rem;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:1rem;
+    padding:0.45rem 1.1rem;
+    border-radius:20px;
+    font-weight:600;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.25);
+}
+
+/* MAIN */
+.main{
+    padding:3rem 2rem;
+}
+
+/* DASHBOARD CARD */
+.card{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(20px);
+    border-radius:26px;
+    padding:2.5rem;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    color:white;
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:2rem;
+    font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Scraping Data from Google Maps</h1>
+    <nav>
+        <a href="{% url 'ViewUsers' %}">View Users</a>
+        <a href="{% url 'index' %}">Logout</a>
+    </nav>
+</header>
+
+<div class="main">
+    <div class="card">
+
+        <h2>Admin Dashboard</h2>
+
+        <!-- ADMIN CONTENT (FROM BACKEND) -->
+        {{ data|safe }}
+
+        {% if img %}
+        <br><br>
+        <img src="data:image/png;base64,{{ img }}" style="max-width:100%;border-radius:16px;">
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

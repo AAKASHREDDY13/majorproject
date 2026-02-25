@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scraping Data from Google Maps</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+body{
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    overflow:hidden;
+
+    /* BLUE GLASS BACKGROUND */
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #2563eb
+    );
+}
+
+/* ================= HEADER ================= */
+header{
+    height:70px;
+    padding:0 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+header h1{
+    font-size:1.35rem;
+    font-weight:700;
+    color:#ffffff;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ffffff;
+    margin-left:1rem;
+    padding:0.45rem 1.1rem;
+    border-radius:20px;
+    font-weight:600;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.25);
+}
+
+/* ================= MAIN ================= */
+.main{
+    height:calc(100vh - 70px);
+    padding:3.5rem;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-bar{
+    max-width:780px;
+    margin:0 auto;
+
+    background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border-radius:50px;
+    padding:1.1rem 1.9rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    font-weight:600;
+    color:#ffffff;
+
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.search-bar:hover{
+    background:rgba(255,255,255,0.3);
+    transform:scale(1.01);
+}
+
+/* REMOVE UNDERLINE IN ALL STATES */
+.search-bar:link,
+.search-bar:visited,
+.search-bar:hover,
+.search-bar:active{
+    text-decoration:none;
+    color:#ffffff;
+}
+
+/* SEARCH ICON */
+.search-icon{
+    width:20px;
+    height:20px;
+    border:3px solid #bfdbfe;
+    border-radius:50%;
+    position:relative;
+}
+
+.search-icon::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:3px;
+    background:#bfdbfe;
+    right:-7px;
+    bottom:-5px;
+    transform:rotate(45deg);
+}
+
+/* TOOLTIP */
+.hint{
+    position:absolute;
+    bottom:-36px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(15,23,42,0.95);
+    color:#e0e7ff;
+    padding:0.4rem 0.8rem;
+    border-radius:6px;
+    font-size:0.75rem;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+.search-bar:hover .hint{
+    opacity:1;
+}
+
+/* ================= PANELS ================= */
+.panels{
+    margin-top:4rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:2rem;
+}
+
+.panel{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+
+    padding:2rem;
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 15px 35px rgba(0,0,0,0.35);
+
+    color:#e0e7ff;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Scraping Data from Google Maps</h1>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'UserLogin' %}">Login</a>
+        <a href="{% url 'Register' %}">Register</a>
+        <a href="{% url 'AdminLogin' %}">Admin</a>
+    </nav>
+</header>
+
+<div class="main">
+
+    <!-- SEARCH BAR (PRIMARY ACTION) -->
+    <a href="{% url 'UserLogin' %}" class="search-bar" aria-label="Click to login and start scraping">
+        <div class="search-icon"></div>
+        Click here to search locations, businesses, categories…
+    </a>
+
+    <!-- FEATURE PANELS -->
+    <div class="panels">
+        <div class="panel">Search businesses based on location or category</div>
+        <div class="panel">Extract business data from Google Maps</div>
+        <div class="panel">Organize and visualize scraped data</div>
+        <div class="panel">Secure access for users and administrators</div>
+    </div>
+
+</div>
+
+</body>
+</html>

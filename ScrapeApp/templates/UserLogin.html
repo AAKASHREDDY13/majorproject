@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login | Scraping Data from Google Maps</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+function validate(formObj){
+    if(formObj.t1.value.trim() === ""){
+        alert("Please enter username");
+        formObj.t1.focus();
+        return false;
+    }
+    if(formObj.t2.value.trim() === ""){
+        alert("Please enter password");
+        formObj.t2.focus();
+        return false;
+    }
+    return true;
+}
+</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    overflow:hidden;
+}
+
+/* HEADER */
+header{
+    height:70px;
+    padding:0 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+header h1{
+    color:white;
+    font-size:1.35rem;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:1rem;
+    padding:0.45rem 1.1rem;
+    border-radius:20px;
+    font-weight:600;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.25);
+}
+
+/* MAIN */
+.main{
+    height:calc(100vh - 70px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* LOGIN CARD */
+.card{
+    width:380px;
+    background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(20px);
+    border-radius:24px;
+    padding:2.5rem;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    color:white;
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:1.5rem;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:0.75rem;
+    margin-top:1rem;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:0.95rem;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:1.6rem;
+    padding:0.8rem;
+    border:none;
+    border-radius:12px;
+    background:#3b82f6;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+/* MESSAGE */
+.msg{
+    margin-bottom:1rem;
+    padding:0.6rem;
+    border-radius:8px;
+    background:rgba(255,255,255,0.25);
+    text-align:center;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Scraping Data from Google Maps</h1>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'UserLogin' %}">Login</a>
+        <a href="{% url 'Register' %}">Register</a>
+        <a href="{% url 'AdminLogin' %}">Admin</a>
+    </nav>
+</header>
+
+<div class="main">
+    <div class="card">
+
+        <h2>User Login</h2>
+
+        {% if data %}
+        <div class="msg">{{ data }}</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'UserLoginAction' %}" onsubmit="return validate(this)">
+        {% csrf_token %}
+
+            <input type="text" name="t1" placeholder="Username" required>
+            <input type="password" name="t2" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
